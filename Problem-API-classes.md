@@ -1,11 +1,11 @@
 | Class | Type | Responsibility |
 | --- | --- | --- |
-| [`IProblem`] (#IProblem) | `interface` | General problem behavior. |
-| [`Problem`] (#Problem) | `abstract class` | General problem behavior with common methods implementation. |
-| [`ProblemDataItem`] (#ProblemDataItem) | `class` | |
-| [`ProblemDataItemType`] (#ProblemDataItemType) | `enum` | |
-| [`ProblemResult`] (#ProblemResult) | `class` | |
-| [`ProblemResultType`] (#ProblemResultType) | `enum` | |
+| [`IProblem`] (#iproblem) | `interface` | General problem behavior. |
+| [`Problem`] (#problem) | `abstract class` | General problem behavior with common methods implementation. |
+| [`ProblemDataItem`] (#problemdataitem) | `class` | |
+| [`ProblemDataItemType`] (#problemdataitemtype) | `enum` | |
+| [`ProblemResult`] (#problemresult) | `class` | |
+| [`ProblemResultType`] (#problemresulttype) | `enum` | |
 
 ***
 
