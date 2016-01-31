@@ -5,7 +5,7 @@
 | [`ProblemDataItem`] (#problemdataitem) | `class` | Describes problem input data item. |
 | [`ProblemDataItemType`] (#problemdataitemtype) | `enum` | Describes the type of the problem input data item. |
 | [`ProblemResult`] (#problemresult) | `class` | Describes the result of problem solution. |
-| [`ProblemResultType`] (#problemresulttype) | `enum` | Describee the type of result of problem solution. |
+| [`ProblemResultType`] (#problemresulttype) | `enum` | Describes the type of result of problem solution. |
 
 ***
 
@@ -117,9 +117,11 @@ public class ProblemDataItem
 
 ### `ProblemDataItemType`
 
-Defines `ProblemDataItem` data types. Enum signature:
+Defines [`ProblemDataItem`] (#problemdataitem) data types. Enum signature:
 
-`public enum ProblemDataItemType`
+```c#
+public enum ProblemDataItemType
+```
 
 ##### Values
 
@@ -144,6 +146,32 @@ Defines `ProblemDataItem` data types. Enum signature:
 
 ### `ProblemResult`
 
+Describes the result of problem solution. Class signature:
+
+```c#
+public class ProblemResult
+```
+
+##### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `Type` | `ProblemResultType` | Defines the type of the problem solution. |
+| `Title ` | `object` | Stores result description. |
+| `Value ` | `object` | Stores result values. |
+
+##### Constructor
+
+| Signature | Description |
+| --- | --- |
+| `public ProblemResult(ProblemResultType type, object title, object value)` | Sets `ProblemResult`'s `Type`, `Title` and `Value`. |
+
 ***
 
 ### `ProblemResultType`
+
+Describes the type of result of problem solution. Enum signature:
+
+```c#
+public enum ProblemResultType
+```
