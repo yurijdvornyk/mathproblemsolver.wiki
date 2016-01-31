@@ -175,3 +175,12 @@ Describes the type of result of problem solution. Enum signature:
 ```c#
 public enum ProblemResultType
 ```
+
+##### Values
+
+| Value | Description | Example |
+| --- | --- | --- |
+| `D1` | One dimension. Use for one or more scalar values. Save the result as `object[]`. | `{ 5 }, { -74, 82, 11, 91 }, ...` |
+| `D2` | Two dimensions. Good solution to store `x`, `f(x)` pairs. Save the result as `object[,]` where the second dimension length equals to 1. | `{ { -2, -1, 0, 1, 2 }, { 4, 1, 0, 1, 4 } }, ...` |
+| `Matrix` | Use when you need to save matrices or data in custom format. Save the result as `object[,]`. You are free to fill this matrix. | `{ { -5, 1 }, { 3, 2 }, { 0.76, 0.82, 0.35 } }, ...` |
+| `MatrixCollection` | Collection of matrices: Will be interpreted like `IEnumerable<object[,]>`. | - |
