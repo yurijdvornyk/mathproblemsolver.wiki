@@ -132,7 +132,8 @@ public enum ProblemDataItemType
 | `Double` | Real number (`double` in C#). | `47.7, -128.5, 9999.05, -82.44, ...` |
 | `Complex` | Complex number. | `8+3i, 10.2-5i, 9+47i, -74.47+4i, ...` |
 | `Character` | `char` value. | `0, 7, w, t, !, $, (, +, ...` |
-| `String` | String value. | `2+3*x-5*sin(x), helloWorld, val#h5g%^&*2&%, #253fb2, ...` |
+| `String` | String value. | `helloWorld, val#h5g%^&*2&%, #253fb2, ...` |
+| `Function` | String that can be interpreted as math expression. | `2+3*x-5*sin(x), 8*Ln(t-s), ...` |
 | `OneOfMany` | When user should select one of some variants (you can but these variants, for example, as `List<object>` in `ExtraData` property of [`ProblemDataItem`] (#problemdataitem) class). | - |
 | `SomeOfMany` | The same as `OneToMany` but when the user has multiple choice. | - |
 | `Date` | Date. | `1.01.1970, 5/08/1990, ...` |
@@ -180,7 +181,8 @@ public enum ProblemResultType
 
 | Value | Description | Example |
 | --- | --- | --- |
-| `D1` | One dimension. Use for one or more scalar values. Save the result as `object[]`. | `{ 5 }, { -74, 82, 11, 91 }, ...` |
-| `D2` | Two dimensions. Good solution to store `x`, `f(x)` pairs. Save the result as `object[,]` where the second dimension length equals to 1. | `{ { -2, -1, 0, 1, 2 }, { 4, 1, 0, 1, 4 } }, ...` |
-| `Matrix` | Use when you need to save matrices or data in custom format. Save the result as `object[,]`. You are free to fill this matrix. | `{ { -5, 1 }, { 3, 2 }, { 0.76, 0.82, 0.35 } }, ...` |
+| `NumberOrArray` | Two dimensions. Good solution to store `x`, `f(x)` pairs. Save the result as `object[,]` where the second dimension length equals to `1`. | `{ 5 }, { -74, 82, 11, 91 }, ...` |
+| `FunctionOfOneArgument` | Two dimensions. Good solution to store `x`, `f(x)` pairs. Save the result as `object[,]` where the second dimension length equals to 1. | `{ { -2, -1, 0, 1, 2 }, { 4, 1, 0, 1, 4 } }, ...` |
+| `FreeMatrix` | Use when you need to save arbitrary data. Save the result as `object[,]`. You are free to fill this matrix. It won't be interpreted in any way. | `{ { "foo", "bar", "bar" }, { "bar", "blah", "blah" }, { "q", "w", "e" }, ... }`
+| `NumericMatrix` | Use when you need to save matrices or data in custom format. Save the result as `object[,]`. You are free to fill this matrix. | `{ { -5, 1 }, { 3, 2 }, { 0.76, 0.82, 0.35 }, ... }` |
 | `MatrixCollection` | Collection of matrices: Will be interpreted like `IEnumerable<object[,]>`. | - |
