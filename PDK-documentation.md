@@ -120,3 +120,34 @@ Console.WriteLine("Now I am solving {0}.", problem);
 ```
 the output will be:
 `Now I am solving Least Squares Problem.`.
+
+## `ProblemDataItem`
+
+* `class`
+* Problem data item can be also called as input parameter.
+* Defines input parameter. Stores such information as data item name - the name of user-defined parameter that will be used while solving the problem, its type and value, flag that indicates, if this parameter is required etc.
+
+##### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `Name` | `string` | Parameter name. |
+| `Type` | [`ProblemDataItemType`] (#problemdataitemtype) | Parameter type. |
+| `DefaultValue` | `object` | Parameter's default value (optional; will be used if value is not specified). |
+| `Value` | `object` | Parameter's value that the user sets. |
+| `ExtraData` | `object` | Stores some extra data that may be needed for problem data item. |
+| `IsRequired` | `bool` | `true` if current parameter is required. |
+
+##### Constructors
+
+| Signature | Description |
+| --- | --- |
+| `public ProblemDataItem()` | Deafult constructor. |
+| `public ProblemDataItem(string name, ProblemDataItemType type, bool isRequired = true)` | Sets parameter's `name`, `type` and, optionally, if it is required. |
+| `ProblemDataItem(string name, ProblemDataItemType type, object defaultValue, bool isRequired = true, object extraData = null)` | Sets all the arguments to current parameter's properties. |
+
+##### Methods
+
+| Method signature | Description |
+| --- | --- |
+| `public void SetValue(object value)` | Set parameter's value. |
