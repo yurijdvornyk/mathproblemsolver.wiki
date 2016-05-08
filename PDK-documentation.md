@@ -323,7 +323,7 @@ Here it means the list of Key-Value pair that can represent different axes. For 
 
 ***
 
-## Default [`IListener`](#ilistener) and `Notifier<T>`(#notifiert) implementations
+## Default [`IListener`](#ilistener) and [`Notifier<T>`](#notifiert) implementations
 
 PDK provides problem developer with some basic implementations of [`IListener`](#ilistener) and [`Notifier<T>`](#notifiert). Let's look at them.
 
