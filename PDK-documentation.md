@@ -21,7 +21,7 @@ Problem Development Kit (PDK) is open-source and lightweight framework which aim
 | Class | Type | Description |
 | --- | --- | --- |
 | [`IListener`] (#ilistener) | `interface` | General behavior of problem listener. |
-| [`Notifier<T>`] (#notifier) | `class` | Base class for notifiers. Manages listeners. |
+| [`Notifier<T>`] (#notifiert>) | `class` | Base class for notifiers. Manages listeners. |
 
 ##### Listeners and notifiers implementations
 
@@ -30,8 +30,10 @@ Problem Development Kit (PDK) is open-source and lightweight framework which aim
 | [`IProblemLogListener`] (#iproblemloglistener) | `interface` | Interface for listening to problem solution logs. |
 | [`ProblemLogger`] (#problemlogger) | `class` | Stores all problem logs. |
 | [`MessageType`] (#messagetype) | `enum` | Defines the type of log message that will be sent. |
-| [`ISolvingProgressListener`] (#isolvingprogresslistener) | `interface` | Interface for listening the solution progress. |
+| [`ISolutionProgressListener`] (#isolutionprogresslistener) | `interface` | Interface for listening the solution progress. |
 | [`ProblemProgressNotifier`] (#problemprogressnotifier) | `class` | Manages notifications about solution progress. |
+
+***
 
 # Documentation
 
@@ -61,6 +63,8 @@ Problem Development Kit (PDK) is open-source and lightweight framework which aim
 | `ResetInputData()` | `void` | Resets the input data to default values. |
 | `Execute()` | `ProblemResult` | Performs problem execution. |
 | `Solve()` | `ProblemResult` | Performs full problem solving process. |
+
+***
 
 ## `Problem`
 
@@ -121,6 +125,8 @@ Console.WriteLine("Now I am solving {0}.", problem);
 the output will be:
 `Now I am solving Least Squares Problem.`.
 
+***
+
 ## `ProblemDataItem`
 
 * `class`
@@ -151,6 +157,8 @@ the output will be:
 | Method signature | Description |
 | --- | --- |
 | `void SetValue(object value)` | Set parameter's value. |
+
+***
 
 ## `ProblemDataItemType`
 
@@ -201,6 +209,8 @@ private void renderInputDataItem(ProblemDataItem item)
 | `Time` | Time. |
 | `UnsignedInt` | Positive integer number. |
 
+***
+
 ## `ProblemResult`
 
 * `class`
@@ -213,8 +223,8 @@ private void renderInputDataItem(ProblemDataItem item)
 | `VisualTitleKey` | `string` | Name for [keys](#visualkeysandvalues) axis in visual representation. |
 | `VisualTitleValue` | `string` | Name for [values](#visualkeysandvalues) axis in visual representation. |
 | `Comments` | `string` | Some comments to solution. To improve readibility, you can use HTML markup. |
-| `TableValues` | `List<ProblemResultTableValue>` | Collection of result tables. Can represent the sequence of iterations or steps and so on. |
-| `VisualValues` | `List<ProblemResultVisualValue>` | Collection of data for visual representations. Can be interpreted as plotter with collection of graphs on it. |
+| `TableValues` | `List<ProblemResultTableValue>` | Collection of result tables. Can represent the sequence of iterations or steps and so on. More about `ProblemResultTableValue` you can find [here](#problemresulttablevalue). |
+| `VisualValues` | `List<ProblemResultVisualValue>` | Collection of data for visual representations. Can be interpreted as plotter with collection of graphs on it. More about `ProblemResultVisualValue` you can find [here](#problemresultvisualvalue). |
 
 ###### Visual keys and values
 
@@ -234,6 +244,8 @@ Here it means the list of Key-Value pair that can represent different axes. For 
 | --- | --- | --- |
 | `AddTableResult(ProblemResultTableValue result)` | `void` | Add new `result` table to `TableValues`. |
 | `AddVisualResult(ProblemResultVisualValue result)` | `void` | Add new `result` graph to `VisualValues`. |
+
+***
 
 ## `ProblemResultTableValue`
 
@@ -256,6 +268,8 @@ Here it means the list of Key-Value pair that can represent different axes. For 
 | `ProblemResultTableValue(string[] titles, object[,] values): this(null, titles, values)` | Creates new instance of `ProblemResultTableValue` with given column `titles` and table `values`. |
 | `ProblemResultTableValue(string title, string[] titles, object[,] values)` | Creates new instance of `ProblemResultTableValue` with given table `title`, column `titles` and table `values`. |
 
+***
+
 ## `ProblemResultVisualValue`
 
 * `class`
@@ -277,3 +291,115 @@ Here it means the list of Key-Value pair that can represent different axes. For 
 | --- | --- |
 | `ProblemResultVisualValue()` | Deafult constructor. |
 | `ProblemResultVisualValue(string title, double[] keys, double[] values)` | Creates new instance of `ProblemResultVisualValue` with given graph `title`, `keys` and `values` arrays. |
+
+***
+
+## `IListener`
+
+* `interface`
+* Basic interface for all problem listeners. If you want to add your listener to problem, just create your custom `interface` that will extend `IListener`.
+
+##### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `Filter` | `int` | This property gives you ability to create some criteria that will help you to decide whether to listen to current change or not. |
+
+***
+
+## `Notifier<T>`
+
+* `class`
+* `T is IListener`
+* Base class for notifiers. Manages listeners.
+
+##### Methods
+
+| Signature | Return type | Description |
+| --- | --- | --- |
+| `RegisterListener(T listener)` | `void` | **`static`** method. If `Notifier` does not contain `listener` in its listeners collection, adds it. |
+| `static UnregisterListener(T listener)` | `void` | **`static`** method. If `Notifier` contains `listener` in its listeners collection, removes it. |
+| `GetListeners()` | `void` | **`static`** method. Gets the collection of registered listeners. |
+
+***
+
+## Default [`IListener`](#ilistener) and `Notifier<T>`(#notifiert) implementations
+
+PDK provides problem developer with some basic implementations of [`IListener`](#ilistener) and [`Notifier<T>`](#notifiert). Let's look at them.
+
+### Problem Logger
+
+#### `IProblemLogListener`
+
+* `interface`
+* Implements [`IListener`](#ilistener).
+* Implement this `interface` to listen to problem logs.
+
+##### Methods
+
+| Signature | Return type | Description |
+| --- | --- | --- |
+| `HandleMessage(MessageType type, string message)` | `void` | You must override this method to handle messages the problem will send to you. `type` is the type of message (find more [`here`](#messagetype)) and `message` is log content. |
+
+***
+
+#### `MessageType`
+
+* `enum`
+* Enumerates different message types.
+
+##### Values
+
+| Value | Description |
+| --- | --- |
+| `Error` | Something went bad. |
+| `Info` | Just information message. |
+| `Status` | Message that will be replaced by the next one (if you are writing the console app, new message will be writen in the same line, not in the next). |
+| `Success` | Something went ok. |
+| `Warning` | Something may be bad. |
+
+***
+
+#### `ProblemLogger`
+
+* `class`
+* Extends [`Notifier<IProblemLogListener>`](#notifiert).
+* Use this class to register and unregister your [`IProblemLogListener`s](#iproblemloglistener) outside the problem and call it inside your problem to notify registered listeners.
+
+##### Methods
+
+| Signature | Return type | Description |
+| --- | --- | --- |
+| `static Log(MessageType type, string message)` | `void` | Calls `HandleMessage(type, message)` on every registered listener. |
+
+***
+
+### Listening to problem solution progress
+
+#### `ISolutionProgressListener`
+
+* `interface`
+* Implements [`IListener`](#ilistener).
+* Implement this interface to listen to problem solution progress.
+
+##### Methods
+
+| Signature | Return type | Description |
+| --- | --- | --- |
+| `SetProgressModeEnabled(bool isEnabled)` | `void` | Sets, either the progress is indeterminate (in this case `isEnabled` equals to `false`), or not (`isEnabled` is `true`). |
+| `SetProgress(double percent)` | `void` | If progress mode is enabled (progress is not indeterminate), sets current solution progress in `percent`. |
+
+***
+
+#### `ProblemProgressNotifier`
+
+* `class`
+* Extends [`Notifier<ISolutionProgressListener>`](#notifiert).
+* Use this class to register and unregister your [`ISolutionProgressListener`s](#isolutionprogresslistener) outside the problem and call it inside your problem to notify registered listeners about progress changes.
+
+##### Methods
+
+| Signature | Return type | Description |
+| --- | --- | --- |
+| `SetProgressModeEnabled(bool isEnabled)` | `void` | Calls `SetProgressModeEnabled(isEnabled)` on every registered listener. |
+| `SetProgress(double percent)` | `void` | Sets current progress in `percent` for every registered listeners. |
