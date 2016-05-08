@@ -36,6 +36,7 @@ Problem Development Kit (PDK) is open-source and lightweight framework which aim
 # Documentation
 
 ## `IProblem`
+
 * `interface`
 * Defines general problem behaivor. If you develop application that will work with problems, the best and general approach is to work with this interface.
 
@@ -53,10 +54,69 @@ Problem Development Kit (PDK) is open-source and lightweight framework which aim
 
 ##### Methods
 
-| Method signature | Return type | Description |
+| Signature | Return type | Description |
 | --- | --- | --- |
 | `SetInputData(List<object> inputData)` | `void` | Sets the `inputData` items to the values of `InputData` property. |
 | `ParseData()` | `void` | Performs parsing input data to user-defined field, that are used while solving the problem. |
 | `ResetInputData()` | `void` | Resets the input data to default values. |
 | `Execute()` | `ProblemResult` | Performs problem execution. |
 | `Solve()` | `ProblemResult` | Performs full problem solving process. |
+
+## `Problem`
+
+* `abstarct class`
+* Partially implements [`IProblem`] (#iproblem), encapsulates common problem behaivor.
+* Decription for properties and methods you can find [here] (#iproblem).
+
+##### Properties
+
+| Name | Type | Marked as |
+| --- | --- | --- |
+| `Name` | `string` | `abstract` |
+| `Equation` | `string` | `virtual` |
+| `Comments` | `string` | `virtual` |
+| `InputData` | `List<ProblemDataItem>` | `-` |
+| `Result` | `ProblemResult` | `-` |
+| `IsInputDataSet` | `bool` | `-` |
+| `IsExecuted` | `bool` | `-` |
+
+##### Constructors
+
+* `Problem()` - default constructor. Initializes properties. Don't forget to call it when writing `Problem`'s subclass constructor. For example:
+```c#
+public class MyProblem : Problem
+{
+	// ...
+	MyProblem() : base() 
+	{
+		// Your code here
+	}
+	// ...
+}
+```
+
+##### Methods
+
+| Signature | Return type | Description |
+| --- | --- | --- |
+| `SetInputData(List<object> inputData)` | `void` | `-` |
+| `ParseData()` | `void` | `abstract` |
+| `ResetInputData()` | `void` | `-` |
+| `Execute()` | `ProblemResult` | `abstract` |
+| `Solve()` | `ProblemResult` | `-` |
+
+* `Problem` class also overrides `ToString()` `object` method, so if you do something like this:
+```c#
+public class MyProblem : Problem
+{
+	public override Name { get { return "Least Squares Problem"; } }
+	// ...
+}
+```
+and then use `MyProblem` instance
+```c#
+MyProblem problem = new MyProblem();
+Console.WriteLine("Now I am solving {0}.", problem);
+```
+the output will be:
+`Now I am solving Least Squares Problem.`.
