@@ -151,3 +151,52 @@ the output will be:
 | Method signature | Description |
 | --- | --- |
 | `public void SetValue(object value)` | Set parameter's value. |
+
+## `ProblemDataItemType`
+
+* `enum`
+* Enumeration of different input parameters type.
+* Used by developers, who implement data input process. For example, if you need to render UI element, depending on current input data type, you can use something like this:
+
+```c#
+private void renderInputDataItem(ProblemDataItem item)
+{
+	// ...
+	switch (ProblemDataItemType)
+	{
+		case ProblemDataItemType.Boolean:
+			// Handle this case
+			break;
+		case ProblemDataItemType.String:
+			// Handle this case
+			break;
+		case ProblemDataItemType.SomeOfMany:
+			// Handle this case
+			break;
+		// Handle other cases
+		default:
+			break;
+	}
+	// ...
+}
+```
+
+##### Values
+
+| Value | Description |
+| --- | --- |
+| `Boolean` | Boolean data. True or False. |
+| `Character` | Char data. Only one symbol. |
+| `Complex` | Number with real and imaginary part. |
+| `Date` | Date. |
+| `DateAndTime` | Date and time. |
+| `Directory` | Folder location. |
+| `Double` | Real number. |
+| `File` | File location. |
+| `Function` | Mathematical function, expression, assumption etc. |
+| `Int` | Integer number. |
+| `OneOfMany` | List of values; the user can select only one value. |
+| `SomeOfMany` | List of values; the user can select arbitrary number of them. |
+| `String` | Any string data. |
+| `Time` | Time. |
+| `UnsignedInt` | Positive integer number. |
