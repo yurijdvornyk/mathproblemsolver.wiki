@@ -40,7 +40,7 @@ Problem Development Kit (PDK) is open-source and lightweight framework which aim
 ## `IProblem`
 
 * `interface`
-* Defines general problem behaivor. If you develop application that will work with problems, the best and general approach is to work with this interface.
+* Defines general problem behavior. If you develop application that will work with problems, the best and general approach is to work with this interface.
 
 ##### Properties
 
