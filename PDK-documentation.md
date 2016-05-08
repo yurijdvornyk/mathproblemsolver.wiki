@@ -403,6 +403,3 @@ PDK provides problem developer with some basic implementations of [`IListener`](
 | --- | --- | --- |
 | `SetProgressModeEnabled(bool isEnabled)` | `void` | Calls `SetProgressModeEnabled(isEnabled)` on every registered listener. |
 | `SetProgress(double percent)` | `void` | Sets current progress in `percent` for every registered listeners. |
-
-***
-(c) 2016. Yurii Dvornyk.
