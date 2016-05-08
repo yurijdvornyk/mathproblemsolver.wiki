@@ -142,15 +142,15 @@ the output will be:
 
 | Signature | Description |
 | --- | --- |
-| `public ProblemDataItem()` | Deafult constructor. |
-| `public ProblemDataItem(string name, ProblemDataItemType type, bool isRequired = true)` | Sets parameter's `name`, `type` and, optionally, if it is required. |
+| `ProblemResult()` | Deafult constructor. |
+| `ProblemDataItem(string name, ProblemDataItemType type, bool isRequired = true)` | Sets parameter's `name`, `type` and, optionally, if it is required. |
 | `ProblemDataItem(string name, ProblemDataItemType type, object defaultValue, bool isRequired = true, object extraData = null)` | Sets all the arguments to current parameter's properties. |
 
 ##### Methods
 
 | Method signature | Description |
 | --- | --- |
-| `public void SetValue(object value)` | Set parameter's value. |
+| `void SetValue(object value)` | Set parameter's value. |
 
 ## `ProblemDataItemType`
 
@@ -200,3 +200,80 @@ private void renderInputDataItem(ProblemDataItem item)
 | `String` | Any string data. |
 | `Time` | Time. |
 | `UnsignedInt` | Positive integer number. |
+
+## `ProblemResult`
+
+* `class`
+* Stores the result of problem solution.
+
+##### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `VisualTitleKey` | `string` | Name for [keys](#visualkeysandvalues) axis in visual representation. |
+| `VisualTitleValue` | `string` | Name for [values](#visualkeysandvalues) axis in visual representation. |
+| `Comments` | `string` | Some comments to solution. To improve readibility, you can use HTML markup. |
+| `TableValues` | `List<ProblemResultTableValue>` | Collection of result tables. Can represent the sequence of iterations or steps and so on. |
+| `VisualValues` | `List<ProblemResultVisualValue>` | Collection of data for visual representations. Can be interpreted as plotter with collection of graphs on it. |
+
+###### Visual keys and values
+
+Here it means the list of Key-Value pair that can represent different axes. For example, if you have function `y = sin(x)`, then `x` we can call as `key` (`argument`) and `y` - as `value` (function value when given argument value is used).
+
+##### Constructors
+
+| Signature | Description |
+| --- | --- |
+| `ProblemResult()` | Deafult constructor. |
+| `ProblemResult(List<ProblemResultTableValue> tableValues, List<ProblemResultVisualValue> visualValues)` | Creates new `ProblemResult` instance with given `tableValues` and `visualValues` collection. |
+| `ProblemResult(string visualTitleKey, string visualTitleValue, List<ProblemResultTableValue> tableValues, List<ProblemResultVisualValue> visualValues, string comments = "")` | Creates new `ProblemResult` instance with given parameters. |
+
+##### Methods
+
+| Signature | Return type | Description |
+| --- | --- | --- |
+| `AddTableResult(ProblemResultTableValue result)` | `void` | Add new `result` table to `TableValues`. |
+| `AddVisualResult(ProblemResultVisualValue result)` | `void` | Add new `result` graph to `VisualValues`. |
+
+## `ProblemResultTableValue`
+
+* `class`
+* Describes one table of problem result. Usually, problem solution consists of one table. This is the matrix of different size, which can contain only one number, or row/column of numbers, or can be filled with them.
+
+##### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `Title` | `string` | Table title. |
+| `Titles` | `string[]` | Titles of table columns. |
+| `Values` | `object[,]` | Matrix of table values. Note that second dimension must have the same size as `Titles`. |
+
+##### Constructors
+
+| Signature | Description |
+| --- | --- |
+| `ProblemResultTableValue()` | Deafult constructor. |
+| `ProblemResultTableValue(string[] titles, object[,] values): this(null, titles, values)` | Creates new instance of `ProblemResultTableValue` with given column `titles` and table `values`. |
+| `ProblemResultTableValue(string title, string[] titles, object[,] values)` | Creates new instance of `ProblemResultTableValue` with given table `title`, column `titles` and table `values`. |
+
+## `ProblemResultVisualValue`
+
+* `class`
+* Describes one graph (plot) of problem result.
+
+##### Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `Title` | `string` | Graph title. |
+| `Keys` | `double[]` | Axis with keys (find more about keys/values [here](#visualkeysandvalues)). |
+| `Values` | `double[]` | Axis with values (find more about keys/values [here](#visualkeysandvalues)). |
+
+**Note:** `Keys` and `Values` must be the same length!
+
+##### Constructors
+
+| Signature | Description |
+| --- | --- |
+| `ProblemResultVisualValue()` | Deafult constructor. |
+| `ProblemResultVisualValue(string title, double[] keys, double[] values)` | Creates new instance of `ProblemResultVisualValue` with given graph `title`, `keys` and `values` arrays. |
